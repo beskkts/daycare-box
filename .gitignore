@@ -1,0 +1,6 @@
+# Mac junk files
+.DS_Store
+
+# Editor junk
+.vscode/
+*.swp
