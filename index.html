@@ -36,6 +36,15 @@
       <p id="collect-summary" class="summary"></p>
       <!-- app.js fills this with one tick-off row per packed item -->
       <ul id="collect-list" class="box-list"></ul>
+
+      <!-- Only shown when something from an earlier day is still missing -->
+      <div id="still-section" hidden>
+        <h2>Still at day care</h2>
+        <p class="hint">From earlier days. Tick when it comes home.</p>
+        <ul id="still-list" class="box-list"></ul>
+      </div>
+
+      <button id="new-day-button" class="big-button">🌅 New day</button>
     </section>
   </main>
 

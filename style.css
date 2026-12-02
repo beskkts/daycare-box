@@ -251,6 +251,36 @@ h2 {
   transform: scale(0.92);
 }
 
+.hint {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: -4px 0 10px;
+}
+
+/* ---------- New day button ---------- */
+.big-button {
+  display: block;
+  width: 100%;
+  min-height: 64px;
+  margin-top: 28px;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.big-button:active {
+  transform: scale(0.97);
+}
+
+.big-button:disabled {
+  background: var(--border);
+  color: var(--muted);
+}
+
 /* ---------- Tab bar (stuck to the bottom) ---------- */
 .tab-bar {
   position: fixed;
