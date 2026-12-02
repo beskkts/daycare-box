@@ -1,0 +1,15 @@
+{
+  "name": "Day Care Box",
+  "short_name": "Day Care Box",
+  "description": "Track what goes to day care and make sure it all comes home.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fdf8f3",
+  "theme_color": "#fdf8f3",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
