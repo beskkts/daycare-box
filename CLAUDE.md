@@ -36,5 +36,15 @@ A mobile-first Progressive Web App (PWA) for tracking the items (plates, bowls, 
 `{ box: { bottle: { count: 2, back: 1 } }, stillAtDaycare: { bottle: 1 } }`
 
 ## Testing
-- Locally: `python3 -m http.server 8000` in this folder, then open http://localhost:8000.
+- Locally: `python3 -m http.server 8000` in this folder, then open http://localhost:8000 (iPhone on the same Wi‑Fi: the Mac's local IP, port 8000).
 - On the iPhone, offline mode requires https, so the app is deployed with GitHub Pages.
+
+## Deployment (GitHub Pages)
+- Live app: https://beskkts.github.io/daycare-box/
+- Repo: https://github.com/beskkts/daycare-box (public), branch `main`, served from the root folder.
+- Commits use the GitHub noreply email (set in this repo's git config). Never commit a personal email.
+- To ship a change: edit files → bump `CACHE_VERSION` in `sw.js` → commit → `git push`. Phones update the next time the app is opened online (sometimes needs one more close-and-reopen).
+
+## Status
+- Steps 1–8 done (pack, collect, new day + still at day care, saving, installable, offline, deployed).
+- Step 9 (polish) is next, based on notes from a few days of real use.
