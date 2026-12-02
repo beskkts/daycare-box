@@ -19,14 +19,37 @@
   </header>
 
   <main>
-    <h2>Tap to pack</h2>
-    <!-- app.js fills this with one button per item -->
-    <div id="item-grid" class="item-grid"></div>
+    <!-- ===== PACK SCREEN (morning) ===== -->
+    <section id="pack-screen">
+      <h2>Tap to pack</h2>
+      <!-- app.js fills this with one button per item -->
+      <div id="item-grid" class="item-grid"></div>
 
-    <h2>Today's box</h2>
-    <!-- app.js fills this with one row per packed item -->
-    <ul id="box-list" class="box-list"></ul>
+      <h2>Today's box</h2>
+      <!-- app.js fills this with one row per packed item -->
+      <ul id="box-list" class="box-list"></ul>
+    </section>
+
+    <!-- ===== COLLECT SCREEN (afternoon) ===== -->
+    <section id="collect-screen" hidden>
+      <h2>Coming home</h2>
+      <p id="collect-summary" class="summary"></p>
+      <!-- app.js fills this with one tick-off row per packed item -->
+      <ul id="collect-list" class="box-list"></ul>
+    </section>
   </main>
+
+  <!-- ===== TAB BAR (stuck to the bottom of the screen) ===== -->
+  <nav class="tab-bar">
+    <button id="tab-pack" class="tab active" data-screen="pack">
+      <span class="tab-icon">📦</span>
+      <span>Pack</span>
+    </button>
+    <button id="tab-collect" class="tab" data-screen="collect">
+      <span class="tab-icon">✅</span>
+      <span>Collect</span>
+    </button>
+  </nav>
 
   <script src="app.js"></script>
 </body>

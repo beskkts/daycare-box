@@ -94,6 +94,20 @@ function removeOneFromBox(id) {
   drawEverything();
 }
 
+// Collect screen: one tap on the tick marks one more as back.
+// When all are back, the next tap resets to none back (to undo mistakes).
+function tickOne(id) {
+  const entry = state.box[id];
+  if (!entry) return;
+
+  if (entry.back < entry.count) {
+    entry.back += 1;
+  } else {
+    entry.back = 0;
+  }
+  drawEverything();
+}
+
 // Makes the picture for one item.
 // This is the ONLY function that knows icons are emoji. To switch to
 // SVGs or photos later, give items an `image` field and change just this.
@@ -187,11 +201,105 @@ function drawBoxList() {
   }
 }
 
+// Builds the Collect screen: a summary line plus one tick-off row per item
+function drawCollectList() {
+  const list = document.getElementById("collect-list");
+  const summary = document.getElementById("collect-summary");
+  list.innerHTML = ""; // start empty
+
+  const packedItems = ITEMS.filter(function (item) {
+    return state.box[item.id];
+  });
+
+  // Summary line at the top
+  let totalSent = 0;
+  let totalBack = 0;
+  for (const item of packedItems) {
+    totalSent += state.box[item.id].count;
+    totalBack += state.box[item.id].back;
+  }
+  if (totalSent === 0) {
+    summary.textContent = "";
+  } else if (totalBack === totalSent) {
+    summary.textContent = "Everything's home! 🎉";
+  } else {
+    summary.textContent = totalBack + " of " + totalSent + " back";
+  }
+
+  if (packedItems.length === 0) {
+    const message = document.createElement("li");
+    message.className = "empty-message";
+    message.textContent = "Nothing was packed today.";
+    list.append(message);
+    return;
+  }
+
+  for (const item of packedItems) {
+    const entry = state.box[item.id];
+    const allBack = entry.back >= entry.count;
+
+    const row = document.createElement("li");
+    row.className = "box-row " + (allBack ? "home" : "missing");
+
+    // Name (with ×2 if more than one) and a status line underneath
+    const text = document.createElement("span");
+    text.className = "collect-row-text";
+
+    const name = document.createElement("span");
+    name.className = "box-row-name";
+    name.textContent = item.name + (entry.count > 1 ? " ×" + entry.count : "");
+
+    const status = document.createElement("span");
+    status.className = "collect-status";
+    if (allBack) {
+      status.textContent = "Back ✓";
+    } else if (entry.count > 1) {
+      status.textContent = "Missing · " + entry.back + " of " + entry.count + " back";
+    } else {
+      status.textContent = "Missing";
+    }
+    text.append(name, status);
+
+    // Big round tick button
+    const tick = document.createElement("button");
+    tick.className = "tick-button" + (allBack ? " done" : "");
+    tick.textContent = allBack ? "✓" : "";
+    tick.setAttribute("aria-label", "Mark " + item.name + " as back");
+    tick.addEventListener("click", function () {
+      tickOne(item.id);
+    });
+
+    row.append(makeIcon(item), text, tick);
+    list.append(row);
+  }
+}
+
+// ============================================================
+//  TABS: switch between the Pack and Collect screens
+// ============================================================
+function showScreen(screenName) {
+  document.getElementById("pack-screen").hidden = screenName !== "pack";
+  document.getElementById("collect-screen").hidden = screenName !== "collect";
+
+  document.getElementById("tab-pack").classList.toggle("active", screenName === "pack");
+  document.getElementById("tab-collect").classList.toggle("active", screenName === "collect");
+
+  window.scrollTo(0, 0); // start each screen at the top
+}
+
+document.getElementById("tab-pack").addEventListener("click", function () {
+  showScreen("pack");
+});
+document.getElementById("tab-collect").addEventListener("click", function () {
+  showScreen("collect");
+});
+
 // Saves, then redraws the whole screen from `state`. Call this after any change.
 function drawEverything() {
   saveState();
   drawItemGrid();
   drawBoxList();
+  drawCollectList();
 }
 
 // Start the app
