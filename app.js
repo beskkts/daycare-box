@@ -18,6 +18,46 @@ const ITEMS = [
   { id: "comforter", name: "Comforter",     icon: "🧸" },
 ];
 
+// ============================================================
+//  THE APP'S MEMORY ("state")
+//  box: what's packed today, by item id, e.g.
+//       { bottle: { count: 2, back: 0 } }
+//       count = how many went, back = how many came home (used in Step 5)
+//  For now this is forgotten on reload; Step 4 saves it on the phone.
+// ============================================================
+let state = {
+  box: {},
+};
+
+// Finds an item in ITEMS by its id (e.g. "bottle")
+function findItem(id) {
+  return ITEMS.find(function (item) {
+    return item.id === id;
+  });
+}
+
+// Adds one of an item to today's box
+function addToBox(id) {
+  if (!state.box[id]) {
+    state.box[id] = { count: 0, back: 0 };
+  }
+  state.box[id].count += 1;
+  drawEverything();
+}
+
+// Takes one of an item out of today's box (removes the row at zero)
+function removeOneFromBox(id) {
+  const entry = state.box[id];
+  if (!entry) return;
+
+  entry.count -= 1;
+  if (entry.back > entry.count) entry.back = entry.count;
+  if (entry.count <= 0) {
+    delete state.box[id];
+  }
+  drawEverything();
+}
+
 // Makes the picture for one item.
 // This is the ONLY function that knows icons are emoji. To switch to
 // SVGs or photos later, give items an `image` field and change just this.
@@ -43,14 +83,79 @@ function drawItemGrid() {
 
     button.append(makeIcon(item), name);
 
-    // Tapping does nothing yet; Step 3 will add it to "Today's box".
+    // If this item is already packed, show a "×2" badge and a blue border
+    const entry = state.box[item.id];
+    if (entry) {
+      button.classList.add("packed");
+      const badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = "×" + entry.count;
+      button.append(badge);
+    }
+
+    // Tapping adds one to today's box
     button.addEventListener("click", function () {
-      console.log("Tapped:", item.name);
+      addToBox(item.id);
     });
 
     grid.append(button);
   }
 }
 
+// Builds the "Today's box" list: one row per packed item
+function drawBoxList() {
+  const list = document.getElementById("box-list");
+  list.innerHTML = ""; // start empty
+
+  // Show packed items in the same order as the ITEMS list
+  const packedItems = ITEMS.filter(function (item) {
+    return state.box[item.id];
+  });
+
+  if (packedItems.length === 0) {
+    const message = document.createElement("li");
+    message.className = "empty-message";
+    message.textContent = "Nothing packed yet. Tap an item above.";
+    list.append(message);
+    return;
+  }
+
+  for (const item of packedItems) {
+    const entry = state.box[item.id];
+
+    const row = document.createElement("li");
+    row.className = "box-row";
+
+    const name = document.createElement("span");
+    name.className = "box-row-name";
+    name.textContent = item.name + " ";
+
+    // Only show "×2" when there's more than one
+    if (entry.count > 1) {
+      const count = document.createElement("span");
+      count.className = "box-row-count";
+      count.textContent = "×" + entry.count;
+      name.append(count);
+    }
+
+    const removeButton = document.createElement("button");
+    removeButton.className = "remove-button";
+    removeButton.textContent = "−";
+    removeButton.setAttribute("aria-label", "Remove one " + item.name);
+    removeButton.addEventListener("click", function () {
+      removeOneFromBox(item.id);
+    });
+
+    row.append(makeIcon(item), name, removeButton);
+    list.append(row);
+  }
+}
+
+// Redraws the whole screen from `state`. Call this after any change.
+function drawEverything() {
+  drawItemGrid();
+  drawBoxList();
+}
+
 // Start the app
-drawItemGrid();
+drawEverything();

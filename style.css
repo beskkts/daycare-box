@@ -96,3 +96,82 @@ h2 {
   font-size: 0.95rem;
   text-align: center;
 }
+
+/* Grid buttons need "position: relative" so the badge can sit in their corner */
+.item-button {
+  position: relative;
+}
+
+/* A packed item's button gets a blue border... */
+.item-button.packed {
+  border-color: var(--accent);
+}
+
+/* ...and a little "×2" badge in the top-right corner */
+.badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  min-width: 32px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* ---------- Today's box list ---------- */
+.box-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.box-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 8px 8px 8px 14px;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.box-row .item-icon {
+  font-size: 2rem;
+}
+
+.box-row-name {
+  flex: 1; /* take up the space between the icon and the − button */
+  font-size: 1.1rem;
+}
+
+.box-row-count {
+  font-weight: 700;
+}
+
+.remove-button {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 14px;
+  background: #f1ebe4;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.remove-button:active {
+  background: #e3d9ce;
+}
+
+.empty-message {
+  color: var(--muted);
+  padding: 12px 4px;
+}
