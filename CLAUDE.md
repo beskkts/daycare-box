@@ -29,7 +29,7 @@ A mobile-first Progressive Web App (PWA) for tracking the items (plates, bowls, 
 - `style.css`: the look
 - `app.js`: the item list, app logic and saving
 - `manifest.webmanifest`: makes the app installable
-- `sw.js`: service worker for offline use (bump its cache version whenever files change)
+- `sw.js`: service worker for offline use. **Bump `CACHE_VERSION` whenever any app file changes**, or installed phones keep the old version. Add any new file to `APP_FILES`.
 - `icons/`: home screen icons
 
 ## Saved data shape (localStorage)

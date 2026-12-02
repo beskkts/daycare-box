@@ -405,3 +405,11 @@ document.getElementById("new-day-button").addEventListener("click", startNewDay)
 
 // Start the app
 drawEverything();
+
+// Turn on offline mode: register the service worker (sw.js).
+// Only works on https:// addresses or localhost.
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(function (error) {
+    console.warn("Offline mode not available here.", error);
+  });
+}
