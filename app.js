@@ -23,11 +23,47 @@ const ITEMS = [
 //  box: what's packed today, by item id, e.g.
 //       { bottle: { count: 2, back: 0 } }
 //       count = how many went, back = how many came home (used in Step 5)
-//  For now this is forgotten on reload; Step 4 saves it on the phone.
+//  stillAtDaycare: missing items carried over from earlier days, e.g.
+//       { bottle: 1 }  (used in Step 6)
+//  It's saved on the phone (localStorage) after every change.
 // ============================================================
-let state = {
-  box: {},
-};
+
+// The name of our "page" in the phone's localStorage notebook
+const STORAGE_KEY = "daycare-box";
+
+// What a brand-new, empty app looks like
+function emptyState() {
+  return { box: {}, stillAtDaycare: {} };
+}
+
+// Reads the saved state from the phone. If there's nothing saved yet,
+// or the saved data is damaged, start with an empty box instead.
+function loadState() {
+  try {
+    const text = localStorage.getItem(STORAGE_KEY);
+    if (!text) return emptyState();
+
+    const saved = JSON.parse(text); // turn the saved text back into data
+    return {
+      box: saved.box || {},
+      stillAtDaycare: saved.stillAtDaycare || {},
+    };
+  } catch (error) {
+    console.warn("Couldn't load saved data, starting fresh.", error);
+    return emptyState();
+  }
+}
+
+// Writes the current state to the phone as text
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (error) {
+    console.warn("Couldn't save data.", error);
+  }
+}
+
+let state = loadState();
 
 // Finds an item in ITEMS by its id (e.g. "bottle")
 function findItem(id) {
@@ -151,8 +187,9 @@ function drawBoxList() {
   }
 }
 
-// Redraws the whole screen from `state`. Call this after any change.
+// Saves, then redraws the whole screen from `state`. Call this after any change.
 function drawEverything() {
+  saveState();
   drawItemGrid();
   drawBoxList();
 }
